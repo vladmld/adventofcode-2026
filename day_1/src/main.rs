@@ -19,11 +19,20 @@ fn main() {
     let mut vec: Vec<_> = records.iter().collect();
     vec.sort_by_key(|r| Reverse(r.1));
 
-    let result: u64 = vec
+    let result_most_often: u64 = vec
         .iter()
         .take(3)
         .map(|r| r.0.parse::<u64>().unwrap())
         .product();
 
-    dbg!(result);
+    dbg!(result_most_often);
+
+    let result_least_often: u64 = vec
+        .iter()
+        .rev()
+        .take(3)
+        .map(|r| r.0.parse::<u64>().unwrap())
+        .product();
+
+    dbg!(result_least_often);
 }
